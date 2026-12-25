@@ -282,6 +282,14 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-si
 
   <div id="fallbackNotice" class="banner info" hidden style="margin-top:16px"></div>
 
+  <div class="upsell free-only" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+    <div>
+      <h3>表结构复杂、带 VBA 宏、或需要 PDF 批量抽表 &amp; Python 自动化？</h3>
+      <p style="margin:4px 0 0">懒得自己折腾可以直接交给我们代做：先报大概区间，确定再拍，附行数与金额守恒核验报告。</p>
+    </div>
+    <div class="btns" style="margin-top:0"><a id="ctaCustomService" class="cta" href="#custom">¥5 起先报区间 · 闲鱼急单代做</a></div>
+  </div>
+
   <footer>
     <b>隐私与适用边界声明：</b>本工具已通过 CSP 锁定 <code>connect-src 'none'</code>，所有解析、计算与导出均在您的浏览器本地内存完成，绝不上传任何表格文件。专注纯数据表（.xlsx / .xls / .csv）拆分、合并与差异核对，自动保护中文编码、前导零及 18 位身份证文本精度；不承诺保留复杂合并单元格样式、动态公式重算或 VBA 宏。内联开源组件：SheetJS CE 0.18.5 (Apache-2.0)、Papa Parse 5.4.1 (MIT)、fflate 0.8.2 (MIT)。<span class="free-only"><br>创作者主页：<a href="https://afdian.com/a/careerkit2026" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700">爱发电 · 求职与效率工具箱 (afdian.com/a/careerkit2026)</a></span>
   </footer>
@@ -1023,6 +1031,13 @@ License: MIT
         };
       }
     });
+    const customBtn = $('ctaCustomService');
+    if (customBtn && cfg.customUrl && /^https?:\/\//i.test(cfg.customUrl)) {
+      if (cfg.customLabel) customBtn.textContent = cfg.customLabel;
+      customBtn.href = buildUrl(cfg.customUrl);
+      customBtn.target = '_blank';
+      customBtn.rel = 'noopener noreferrer';
+    }
   }
 
   // Tab switching
